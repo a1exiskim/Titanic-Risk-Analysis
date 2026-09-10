@@ -23,8 +23,8 @@ A quantitative data analysis project examining mortality patterns and survival d
 
 2. **Install Required Dependencies**
     Run the following command in your terminal to install the necessary libraries:
-        pip install streamlit pandas matplotlib plotly xlrd
+        > `pip install streamlit pandas matplotlib plotly xlrd`
 
 3. **Run the application**
     Launch the Streamlit dashboard:
-        streamlit run 🏠_Home.py
+        > `streamlit run 🏠_Home.py`

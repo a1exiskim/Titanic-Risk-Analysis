@@ -1,6 +1,6 @@
 # Titanic Mortality Analysis Dashboard
 
-A quantitative data analysis project examining mortality patterns and survival determinants aboard the RMS Titanic. This project uses pandas data structures to analyze demographic metrics, such as age distributions, gender disparities, and socioeconomic class hierarchies, to identify statistical trends behind passenger outcomes. The resulting findings and visual analyses are presented through an interactive Streamlit dashboard for easy data exploration and visualization.
+A data analysis project examining mortality patterns and survival determinants aboard the RMS Titanic. This project uses pandas data structures to analyze demographic metrics, such as age distributions, gender disparities, and socioeconomic class hierarchies, to identify statistical trends behind passenger outcomes. The resulting findings and visual analyses are presented through an interactive Streamlit dashboard for easy data exploration and visualization.
 
 ## Features 
 

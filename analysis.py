@@ -9,7 +9,6 @@ def load_data():
 
 def death_by_age(tit_df): 
 
-# print(tit_df.age.max()) #identify max age for grouping 
 
 # DEATH COUNT BY AGE
     bins = [0, 10, 20, 30, 40, 50, 60, 70, 80]
@@ -18,19 +17,11 @@ def death_by_age(tit_df):
         tit_df.age, 
         bins=bins,
         labels=labels) 
-    # creating age group column 
-    # .cut -> first parameter is what is being 'binned', second parameter is criteria to bin by
+  
 
     died = tit_df[tit_df.death == 1] # creates new df of only people who have died, keeps all columns and removes rows
     age_group_counts = died.age_group.value_counts()  # counts number of values for each age groups
-    age_group_sorted = age_group_counts.sort_index() # then sorts in ascedning (default) order
-
-# create graph of age group vs mortality  
-    # age_group_sorted.plot(kind='bar', color='orange')
-    # plt.title('Mortality of Age Groups', fontsize=15, fontweight = 'bold') 
-    # plt.xlabel('Age Groups', fontname ='Times New Roman', fontsize=15, fontweight ='bold')
-    # plt.ylabel('Number of Deaths', fontname ='Times New Roman', fontsize=15, fontweight ='bold')
-    # plt.show()
+    age_group_sorted = age_group_counts.sort_index() # sorts in ascedning (default) order
 
     return age_group_sorted
 
@@ -54,25 +45,13 @@ def pie_female_male(male_count, female_count):
 
     fig, ax = plt.subplots()
     ax.pie(sizes, labels = labels, autopct= '%1.1f%%', colors=['cornflowerblue', 'plum'])
-    ax.set_aspect('equal') # 'equal' make circles circular
+    ax.set_aspect('equal') 
 
     return fig 
-
-# other matplotlib version
-    # plt.pie(sizes, labels=labels, autopct='%1.1f%%', colors=['lightpink', 'lightblue'])
-    # plt.title('Proportion of Deaths by Gender', font= 'Times New Roman', fontsize= 16, fontweight= 'bold')
-    # plt.show()
 
 def death_by_sex_class(tit_df):
     died = tit_df[tit_df.death == 1]
     stacked_bars = died.groupby(['pclass', 'sex']).size().unstack(fill_value=0)
-        #  .unstack takes last level by default (sex) and unstacks it, turning the stacked values into columns
-   # graph of count 
-    # stacked_bars.plot(kind='bar', stacked=True, color= ('mediumturquoise', 'Slategrey'))
-    # plt.title('Deaths per Class', font= 'Times New Roman', fontsize= 16, fontweight= 'bold')
-    # plt.xlabel('Class', font= 'Times New Roman', fontsize= 15, fontweight= 'bold')
-    # plt.ylabel('Number of Deaths', font= 'Times New Roman', fontsize= 15, fontweight= 'bold')
-    # plt.show()
 
     return stacked_bars
 
